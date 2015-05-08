@@ -255,7 +255,6 @@ init()
 
 def slap(line, irc):
     conf = mainFunc.getConfig()
-    splitline = line.split(" :")
     message, whole, username, msgto = ircFunc.ircMessage(line, whl=True)
     try:
         if (len(message) > 1):
@@ -264,6 +263,6 @@ def slap(line, irc):
                 output = slaps[randint(0, len(slaps)-1)].format("itself")
             else:
                 output = slaps[randint(0, len(slaps)-1)].format(whole)
-            ircFunc.ircSay(msgto, output, irc)
-    except Exception, e:
+            ircFunc.ircAction(msgto, output, irc)
+    except Exception as e:
         errorhandling.errorlog('critical', e, line)

@@ -8,12 +8,18 @@ def ircMode(chan, args, irc):
 
 
 def ircSay(to, msg, irc):
-#to=message to, msg=message to send, irc=socket
+    """to=message to, msg=message to send, irc=socket"""
     irc.send("PRIVMSG %s :%s\n" % (to, msg))
 
+def ircAction(to, msg, irc):
+    """Send irc Action message. to=message to, msg=message to send, irc=socket"""
+    irc.send("PRIVMSG {0} :\001ACTION {1}\001\n".format(to, msg))
+
+def ircNotice(to, msg, irc):
+    irc.send("NOTICE {0} :{1}\n".format(to, msg))
 
 def ircJoin(channel, irc):
-#channel=channel to join, irc=socket
+    """channel=channel to join, irc=socket"""
     channel = channel.strip()
     irc.send("JOIN %s\n" % (channel))
     config = ConfigParser.ConfigParser()
@@ -28,7 +34,7 @@ def ircJoin(channel, irc):
 
 
 def ircPart(channel, irc):
-#channel=channel to part, irc=socket
+    """channel=channel to part, irc=socket"""
     channel = channel.strip()
     irc.send("PART %s\n" % (channel))
     config = ConfigParser.ConfigParser()
@@ -42,7 +48,7 @@ def ircPart(channel, irc):
 
 
 def ircNick(newnick, irc):
-#newnick=New nickname for the bot, irc=socket
+    """newnick=New nickname for the bot, irc=socket"""
     irc.send("NICK %s\n" % (newnick))
     config = ConfigParser.ConfigParser()
     config.read('conf/beastbot.conf')

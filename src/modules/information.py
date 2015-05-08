@@ -66,7 +66,7 @@ def showip(line, irc):
     message, username, msgto = ircFunc.ircMessage(line)
     try:
         ircFunc.ircSay(msgto, username + ", my ip address appears to be 127.0.0.1", irc)
-    except Exception, e:
+    except Exception as e:
         errorhandling.errorlog('critical', e, line)
 
 def commands(line, irc):
