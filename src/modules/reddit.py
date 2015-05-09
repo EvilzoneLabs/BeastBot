@@ -50,10 +50,11 @@ def reddit(line, irc):
 	except:
 		ircFunc.ircSay(msgto, '{0}: You broke the bot you moron. Hope you are happy and have an orgasm!'.format(username), irc)
 
-def dealwithit(bot, trigger):
+def dealwithit(line, irc):
 	"""
 	!dealwithit
 	"""
+	message, username, msgto = ircFunc.ircMessage(line)
 	subred = 'dealwithit'
 	try:
 		msg, nsfw = getreddit(subred)
