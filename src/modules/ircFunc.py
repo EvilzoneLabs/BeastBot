@@ -18,6 +18,9 @@ def ircAction(to, msg, irc):
 def ircNotice(to, msg, irc):
     irc.send("NOTICE {0} :{1}\n".format(to, msg))
 
+def ircQuit(msg, irc):
+    irc.send("QUIT :{0}\r\n".format(msg))
+
 def ircJoin(channel, irc):
     """channel=channel to join, irc=socket"""
     channel = channel.strip()

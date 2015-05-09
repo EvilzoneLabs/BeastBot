@@ -70,7 +70,14 @@ def main():
                                     exit()
                                 elif command == "quit":
                                     ircFunc.ircSay(ircFunc.getMsgto(line), 'Shutting down...', irc)
-                                    print('Shutting down the Bot....', end="")
+                                    print('Shutting down the Bot....', end='')
+                                    try:
+                                        message, username, msgto = ircFunc.ircMessage(line)
+                                        if message[1]:
+                                            quitmsg = ' '.join(message[1:])
+                                    except:
+                                        quitmsg = 'Quitting on {0}\'s command.'.format(ircFunc.getUsername(line))
+                                    ircFunc.ircQuit(quitmsg, irc)
                                     mainFunc.cleanConfig()
                                     irc.close()
                                     time.sleep(1)
