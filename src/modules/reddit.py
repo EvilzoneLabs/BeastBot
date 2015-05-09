@@ -50,7 +50,7 @@ def reddit(line, irc):
 	except:
 		ircFunc.ircSay(msgto, '{0}: You broke the bot you moron. Hope you are happy and have an orgasm!'.format(username), irc)
 
-def deal_with_it(bot, trigger):
+def dealwithit(bot, trigger):
 	"""
 	!dealwithit
 	"""
