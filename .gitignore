@@ -8,8 +8,8 @@ __pycache__/
 *.so
 
 # BeastBot stuff
-conf/*.conf
-modules/__init.py__
+#conf/*.conf
+#modules/__init.py__
 log/*.log
 db/*.db
 
