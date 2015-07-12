@@ -6,7 +6,7 @@ import urllib2
 import errorhandling
 import string
 import re
-
+import htmllib
 
 def init():
     config = ConfigParser.ConfigParser()
@@ -19,6 +19,11 @@ def init():
 
 init()
 
+def cleanup(string):
+    parser = htmllib.HTMLParser(None)
+    parser.save_bgn()
+    parser.feed(string)
+    return parser.save_end()
 
 def urlparse(line, irc):
     message, username, msgto = ircFunc.ircMessage(line)
@@ -39,6 +44,7 @@ def urlparse(line, irc):
             title = title.strip()
             title = filter(lambda x: x in string.printable, title)
             title = title[0:100]
+            title = cleanup(title)
             output = "Title: [ " + title + " ]"
             ircFunc.ircSay(msgto, output, irc)
     except IndexError as e:
